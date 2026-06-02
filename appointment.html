@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОАЗИС - Запись онлайн</title>
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .appointment-section {
+            width: 100%;
+            padding: 0 20px;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        .appointment-box {
+            width: calc(100% - 160px);
+            max-width: 1350px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .appointment-title {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 64px;
+            color: #000000;
+            margin-bottom: 40px;
+        }
+        
+        .service-label {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .service-btn, .size-btn, .design-btn, #backToStep1, #backToPrevStep, #backToPrevStep2, 
+        #backToStep4, .date-btn, .time-btn, .master-btn {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 18px;
+            background-color: #265CC9;
+            color: white;
+            border: none;
+            border-radius: 22px;
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-btn:hover, .size-btn:hover, .design-btn:hover, 
+        #backToStep1:hover, #backToPrevStep:hover, #backToPrevStep2:hover, 
+        #backToStep4:hover, .date-btn:hover, .time-btn:hover, .master-btn:hover {
+            background-color: #FF562C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-btn.selected, .date-btn.selected, .time-btn.selected, .master-btn.selected {
+            background-color: #FF562C;
+            box-shadow: 0 0 0 3px #265CC9;
+        }
+        
+        #backToStep1, #backToPrevStep, #backToPrevStep2, #backToStep4 {
+            background-color: #6c757d;
+        }
+        
+        #backToStep1:hover, #backToPrevStep:hover, #backToPrevStep2:hover, #backToStep4:hover {
+            background-color: #5a6268;
+        }
+        
+        .price-display {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 28px;
+            color: #265CC9;
+            margin-top: 30px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 22px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step {
+            display: none;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .date-section {
+            background: #f9f9f9;
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .date-title {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 20px;
+            color: #265CC9;
+            margin-bottom: 15px;
+        }
+        
+        .time-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .master-section {
+            background: #f9f9f9;
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .master-title {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 20px;
+            color: #265CC9;
+            margin-bottom: 15px;
+        }
+        
+        .master-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .footer {
+            margin-top: 0;
+        }
+        
+        /* Модальное окно для данных пользователя */
+        .data-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 9998;
+        }
+        
+        .data-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            border-radius: 22px;
+            padding: 30px 25px;
+            z-index: 9999;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .data-modal-title {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 28px;
+            text-align: center;
+            color: #000000;
+            margin-bottom: 25px;
+        }
+        
+        .data-modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .data-modal-label {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: -8px;
+        }
+        
+        .data-modal-input {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 16px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+        
+        .data-modal-input:focus {
+            border-color: #265CC9;
+        }
+        
+        .data-modal-button {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 20px;
+            background-color: #265CC9;
+            color: white;
+            border: none;
+            border-radius: 22px;
+            padding: 14px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .data-modal-button:hover {
+            background-color: #FF562C;
+        }
+        
+        .booking-notification {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #265CC9;
+            color: white;
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 16px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            z-index: 10000;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .appointment-box {
+                width: calc(100% - 40px);
+                padding: 30px 20px;
+            }
+            .appointment-title {
+                font-size: 36px;
+            }
+            .service-label {
+                font-size: 18px;
+            }
+            .service-btn, .size-btn, .design-btn, 
+            #backToStep1, #backToPrevStep, #backToPrevStep2, #backToStep4,
+            .date-btn, .time-btn, .master-btn {
+                font-size: 14px;
+                padding: 10px 18px;
+            }
+            .price-display {
+                font-size: 22px;
+            }
+            .date-title, .master-title {
+                font-size: 16px;
+            }
+            .data-modal {
+                width: 85%;
+                padding: 20px;
+            }
+            .data-modal-title {
+                font-size: 24px;
+            }
+            .booking-notification {
+                font-size: 14px;
+                padding: 12px 20px;
+                white-space: normal;
+                text-align: center;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+    <div class="container">
+        <nav>
+            <div class="nav-left">
+                <a href="index.html"><img src="images/logo.png"></a>
+                <a href="price.html"><img class="header_price" src="images/price.png"></a>
+                <a href="promo-page.html"><img class="header_sale" src="images/sale.png"></a>
+                <a href="#" class="func1-link"><img class="header_no func1" src="images/no func1.png"></a>
+            </div>
+            <div class="nav-right">
+                <a href="about.html"><img class="header_info" src="images/info.png"></a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <section class="appointment-section">
+        <div class="appointment-box">
+            <h1 class="appointment-title">ЗАПИСЬ ОНЛАЙН</h1>
+            <div class="service-label">выбор услуги</div>
+            
+            <!-- Шаг 1: Выбор основной услуги -->
+            <div id="step1" class="step active">
+                <div class="button-group">
+                    <button class="service-btn" data-service="classic" data-price="1000">классический маникюр</button>
+                    <button class="service-btn" data-service="coating" data-price="1500">обычное покрытие</button>
+                    <button class="service-btn" data-service="extension" data-price="1500">наращивание</button>
+                </div>
+            </div>
+            
+            <!-- Шаг 2: Выбор размера (для наращивания) -->
+            <div id="step2" class="step">
+                <div class="service-label">выберите размер</div>
+                <div class="button-group">
+                    <button class="size-btn" data-size="S" data-price="100">размер S (+100₽)</button>
+                    <button class="size-btn" data-size="M" data-price="300">размер M (+300₽)</button>
+                    <button class="size-btn" data-size="L" data-price="500">размер L (+500₽)</button>
+                    <button class="size-btn" data-size="XXXXL" data-price="600">размер XXXXL (+600₽)</button>
+                </div>
+                <button class="service-btn" id="backToStep1">назад</button>
+            </div>
+            
+            <!-- Шаг 3: Выбор дизайна -->
+            <div id="step3" class="step">
+                <div class="service-label">выберите дизайн</div>
+                <div class="button-group">
+                    <button class="design-btn" data-design="no" data-price="0">без дизайна</button>
+                    <button class="design-btn" data-design="yes" data-price="300">с дизайном (+300₽)</button>
+                </div>
+                <button class="service-btn" id="backToPrevStep">назад</button>
+            </div>
+            
+            <!-- Шаг 4: Выбор даты и времени -->
+            <div id="step4" class="step">
+                <div class="service-label">выберите дату и время</div>
+                <div id="datesContainer"></div>
+                <button class="service-btn" id="backToPrevStep2">назад</button>
+            </div>
+            
+            <!-- Шаг 5: Выбор мастера -->
+            <div id="step5" class="step">
+                <div class="service-label">выберите мастера</div>
+                
+                <div class="master-section">
+                    <div class="master-title">★ мастера ★</div>
+                    <div class="master-group" id="mastersGroup">
+                        <button class="master-btn" data-master="Анна">Анна</button>
+                        <button class="master-btn" data-master="Екатерина">Екатерина</button>
+                        <button class="master-btn" data-master="Мария">Мария</button>
+                        <button class="master-btn" data-master="Ольга">Ольга</button>
+                    </div>
+                </div>
+                
+                <div class="master-section">
+                    <div class="master-title">★★ топ-мастера ★★</div>
+                    <div class="master-group" id="topMastersGroup">
+                        <button class="master-btn" data-master="Виктория">Виктория</button>
+                        <button class="master-btn" data-master="Елена">Елена</button>
+                    </div>
+                </div>
+                
+                <button class="service-btn" id="backToStep4">назад</button>
+            </div>
+            
+            <!-- Общая цена -->
+            <div class="price-display" id="priceDisplay">Итого: 0 ₽</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <img src="images/footer.png" alt="" class="footer__logo">
+        </div>
+    </footer>
+
+    <!-- Модальное окно для данных пользователя -->
+    <div id="dataOverlay" class="data-overlay"></div>
+    <div id="dataModal" class="data-modal">
+        <h2 class="data-modal-title">ваши данные</h2>
+        <div class="data-modal-form">
+            <label class="data-modal-label">имя</label>
+            <input type="text" id="dataFirstName" class="data-modal-input" placeholder="Введите ваше имя">
+            
+            <label class="data-modal-label">фамилия</label>
+            <input type="text" id="dataLastName" class="data-modal-input" placeholder="Введите вашу фамилию">
+            
+            <label class="data-modal-label">номер телефона</label>
+            <input type="tel" id="dataPhone" class="data-modal-input" placeholder="+7 (___) ___-__-__">
+            
+            <button id="finishBookingBtn" class="data-modal-button">закончить запись</button>
+        </div>
+    </div>
+
+    <!-- Уведомление об успешной записи -->
+    <div id="bookingNotification" class="booking-notification">Ура! Вы завершили запись.</div>
+
+    <script>
+        // === ЛОГИКА ЗАПИСИ ===
+        let currentService = null;
+        let currentSize = null;
+        let currentDesign = null;
+        let basePrice = 0;
+        let sizePrice = 0;
+        let designPrice = 0;
+        let selectedDate = null;
+        let selectedTime = null;
+        let selectedMaster = null;
+        
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        const step5 = document.getElementById('step5');
+        const priceDisplay = document.getElementById('priceDisplay');
+        const datesContainer = document.getElementById('datesContainer');
+        
+        // Модальное окно для данных
+        const dataOverlay = document.getElementById('dataOverlay');
+        const dataModal = document.getElementById('dataModal');
+        const dataFirstName = document.getElementById('dataFirstName');
+        const dataLastName = document.getElementById('dataLastName');
+        const dataPhone = document.getElementById('dataPhone');
+        const finishBookingBtn = document.getElementById('finishBookingBtn');
+        const bookingNotification = document.getElementById('bookingNotification');
+        
+        // Данные из localStorage (если пользователь входил)
+        if (localStorage.getItem('userName')) {
+            dataFirstName.value = localStorage.getItem('userName') || '';
+        }
+        if (localStorage.getItem('userLastName')) {
+            dataLastName.value = localStorage.getItem('userLastName') || '';
+        }
+        if (localStorage.getItem('userPhone')) {
+            dataPhone.value = localStorage.getItem('userPhone') || '';
+        }
+        
+        function openDataModal() {
+            dataOverlay.style.display = 'block';
+            dataModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDataModal() {
+            dataOverlay.style.display = 'none';
+            dataModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        function showBookingNotification() {
+            bookingNotification.style.display = 'block';
+            setTimeout(() => {
+                bookingNotification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function finishBooking() {
+            const firstName = dataFirstName.value.trim();
+            const lastName = dataLastName.value.trim();
+            const phone = dataPhone.value.trim();
+            
+            if (firstName === '') {
+                alert('Пожалуйста, заполните поле "имя"');
+                return;
+            }
+            if (lastName === '') {
+                alert('Пожалуйста, заполните поле "фамилия"');
+                return;
+            }
+            if (phone === '') {
+                alert('Пожалуйста, заполните поле "номер телефона"');
+                return;
+            }
+            
+            // Сохраняем данные в localStorage
+            localStorage.setItem('userName', firstName);
+            localStorage.setItem('userLastName', lastName);
+            localStorage.setItem('userPhone', phone);
+            
+            closeDataModal();
+            showBookingNotification();
+            
+            // Перенаправляем на главную страницу через 1.5 секунды
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+        
+        const dates = [
+            { date: '20.05', day: 'Пн' }, { date: '21.05', day: 'Вт' },
+            { date: '22.05', day: 'Ср' }, { date: '23.05', day: 'Чт' },
+            { date: '24.05', day: 'Пт' }, { date: '25.05', day: 'Сб' },
+            { date: '26.05', day: 'Вс' }, { date: '27.05', day: 'Пн' },
+            { date: '28.05', day: 'Вт' }, { date: '29.05', day: 'Ср' },
+            { date: '30.05', day: 'Чт' }, { date: '31.05', day: 'Пт' }
+        ];
+        
+        const timeSlots = ['11:00', '14:00', '17:00', '20:00'];
+        
+        function renderDateTime() {
+            datesContainer.innerHTML = '';
+            dates.forEach(date => {
+                const dateSection = document.createElement('div');
+                dateSection.className = 'date-section';
+                dateSection.innerHTML = `<div class="date-title">${date.date} (${date.day})</div><div class="time-group" data-date="${date.date}"></div>`;
+                const timeGroup = dateSection.querySelector('.time-group');
+                timeSlots.forEach(time => {
+                    const timeBtn = document.createElement('button');
+                    timeBtn.className = 'time-btn';
+                    timeBtn.textContent = time;
+                    timeBtn.addEventListener('click', () => {
+                        document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('selected'));
+                        timeBtn.classList.add('selected');
+                        selectedDate = date.date;
+                        selectedTime = time;
+                        showStep(step5);
+                    });
+                    timeGroup.appendChild(timeBtn);
+                });
+                datesContainer.appendChild(dateSection);
+            });
+        }
+        
+        function updatePrice() {
+            let total = basePrice + sizePrice + designPrice;
+            priceDisplay.textContent = `Итого: ${total} ₽`;
+        }
+        
+        function showStep(step) {
+            step1.classList.remove('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+            step4.classList.remove('active');
+            step5.classList.remove('active');
+            step.classList.add('active');
+            if (step === step4) {
+                renderDateTime();
+            }
+        }
+        
+        function resetToStep1() {
+            currentService = null;
+            currentSize = null;
+            currentDesign = null;
+            basePrice = 0;
+            sizePrice = 0;
+            designPrice = 0;
+            selectedDate = null;
+            selectedTime = null;
+            selectedMaster = null;
+            updatePrice();
+            showStep(step1);
+        }
+        
+        document.querySelectorAll('[data-service]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentService = btn.getAttribute('data-service');
+                basePrice = parseInt(btn.getAttribute('data-price'));
+                currentSize = null;
+                currentDesign = null;
+                sizePrice = 0;
+                designPrice = 0;
+                updatePrice();
+                
+                if (currentService === 'classic') {
+                    showStep(step4);
+                } else if (currentService === 'coating') {
+                    showStep(step3);
+                } else if (currentService === 'extension') {
+                    showStep(step2);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentSize = btn.getAttribute('data-size');
+                sizePrice = parseInt(btn.getAttribute('data-price'));
+                updatePrice();
+                showStep(step3);
+            });
+        });
+        
+        document.querySelectorAll('.design-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentDesign = btn.getAttribute('data-design');
+                designPrice = parseInt(btn.getAttribute('data-price'));
+                updatePrice();
+                showStep(step4);
+                renderDateTime();
+            });
+        });
+        
+        document.getElementById('backToStep1').addEventListener('click', () => {
+            resetToStep1();
+        });
+        
+        document.getElementById('backToPrevStep').addEventListener('click', () => {
+            if (currentService === 'coating') {
+                showStep(step1);
+            } else if (currentService === 'extension') {
+                showStep(step2);
+            }
+        });
+        
+        document.getElementById('backToPrevStep2').addEventListener('click', () => {
+            if (currentService === 'classic') {
+                showStep(step1);
+            } else if (currentService === 'coating') {
+                showStep(step3);
+            } else if (currentService === 'extension') {
+                showStep(step3);
+            }
+        });
+        
+        document.getElementById('backToStep4').addEventListener('click', () => {
+            showStep(step4);
+            renderDateTime();
+        });
+        
+        document.querySelectorAll('.master-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.master-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedMaster = btn.getAttribute('data-master');
+                // После выбора мастера открываем модальное окно с данными
+                openDataModal();
+            });
+        });
+        
+        finishBookingBtn.addEventListener('click', finishBooking);
+        
+        dataOverlay.addEventListener('click', closeDataModal);
+    </script>
+</body>
+</html>

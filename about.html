@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОАЗИС - О нас</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<header class="header">
+    <div class="container">
+        <nav>
+            <div class="nav-left">
+                <a href="index.html"><img src="images/logo.png"></a>
+                <a href="price.html"><img class="header_price" src="images/price.png"></a>
+                <a href="promo-page.html"><img class="header_sale" src="images/sale.png"></a>
+                <a href="#" class="func1-link"><img class="header_no func1" src="images/no func1.png"></a>
+            </div>
+            <div class="nav-right">
+                <a href="about.html"><img class="header_info" src="images/info.png"></a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <section class="about-section">
+        <div class="about-box">
+            <h1 class="about-title">О НАС</h1>
+            
+            <div class="about-content">
+                <img src="images/about1.png" alt="" class="about-image">
+                <div class="about-right">
+                    <h2 class="about-subtitle">заголовок</h2>
+                    <p class="about-text">Салон маникюра "ОАЗИС" — это пространство, где создают красоту и уют. Наши мастера используют только профессиональные материалы, следят за стерильностью и постоянно повышают квалификацию. Мы любим свою работу и вкладываем душу в каждый дизайн. Добро пожаловать в "ОАЗИС" — место, где ваши руки в безопасности!</p>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-left">
+                    <h2 class="about-subtitle">наши мастера</h2>
+                    <p class="about-text">Мы гордимся нашими мастерами, которые регулярно проходят обучение и следят за мировыми трендами. Индивидуальный подход, качественные материалы и уютная атмосфера — вот что ждёт вас в "ОАЗИС". Каждый клиент для нас особенный, и мы делаем всё возможное, чтобы вы уходили счастливыми и вдохновлёнными.</p>
+                </div>
+                <img src="images/about2.png" alt="" class="about-image">
+            </div>
+
+            <div class="about-content">
+                <img src="images/about3.png" alt="" class="about-image">
+                <div class="about-right">
+                    <h2 class="about-subtitle">наши преимущества</h2>
+                    <p class="about-text">В "ОАЗИС" мы предлагаем широкий выбор дизайнов, комфортные условия и доступные цены. Стерильные инструменты, качественные материалы и индивидуальный подход к каждому клиенту. Запишитесь уже сегодня и убедитесь сами!</p>
+                </div>
+            </div>
+
+            <div class="about-bottom">
+                <div class="about-pattern">
+                    <img src="images/приколabout.png" alt="" class="about-pattern__image">
+                </div>
+                <div class="about-buttons">
+                    <a href="example.html" class="about-button">
+                        <span class="about-button__text">НАШИ МАСТЕРА!! &lt;33</span>
+                        <img src="images/iconabout1.png" alt="" class="about-button__icon">
+                    </a>
+                    <a href="example.html" class="about-button">
+                        <span class="about-button__text">наши соц-сети</span>
+                        <img src="images/iconabout2.png" alt="" class="about-button__icon">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <img src="images/footer.png" alt="" class="footer__logo">
+        </div>
+    </footer>
+
+    <!-- Затемнение и модальное окно -->
+    <div id="overlay" class="overlay"></div>
+    <div id="modal" class="modal">
+        <h2 class="modal-title">вход в аккаунт</h2>
+        <div class="modal-form">
+            <label class="modal-label">имя</label>
+            <input type="text" id="firstName" class="modal-input" placeholder="Введите ваше имя">
+            
+            <label class="modal-label">фамилия</label>
+            <input type="text" id="lastName" class="modal-input" placeholder="Введите вашу фамилию">
+            
+            <label class="modal-label">номер телефона</label>
+            <input type="tel" id="phone" class="modal-input" placeholder="+7 (___) ___-__-__">
+            
+            <label class="modal-label">пароль</label>
+            <input type="password" id="password" class="modal-input" placeholder="Введите пароль">
+            
+            <button id="loginBtn" class="modal-button">войти</button>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification">(имя), вы вошли в аккаунт!</div>
+
+    <script>
+        const noFuncLink = document.querySelector('.func1-link');
+        const overlay = document.getElementById('overlay');
+        const modal = document.getElementById('modal');
+        const notification = document.getElementById('notification');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        let isLoggedIn = false;
+        
+        function openModal() {
+            if (isLoggedIn) {
+                const firstName = localStorage.getItem('userName') || 'Пользователь';
+                notification.textContent = `${firstName}, вы уже вошли в аккаунт!`;
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+                return;
+            }
+            overlay.style.display = 'block';
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            overlay.style.display = 'none';
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        function showWelcomeNotification(name) {
+            notification.textContent = `${name}, вы вошли в аккаунт!`;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function loginAndClose() {
+            const firstName = document.getElementById('firstName').value.trim();
+            
+            if (firstName === '') {
+                alert('Пожалуйста, заполните поле "имя"');
+                return;
+            }
+            
+            localStorage.setItem('userName', firstName);
+            isLoggedIn = true;
+            
+            closeModal();
+            showWelcomeNotification(firstName);
+            
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        noFuncLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            openModal();
+        });
+        
+        loginBtn.addEventListener('click', loginAndClose);
+        
+        overlay.addEventListener('click', closeModal);
+        
+        const inputs = document.querySelectorAll('.modal-input');
+        inputs.forEach(input => {
+            input.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    loginAndClose();
+                }
+            });
+        });
+        
+        if (localStorage.getItem('userName')) {
+            isLoggedIn = true;
+        }
+    </script>
+</body>
+</html>

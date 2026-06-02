@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОАЗИС - Пример</title>
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .example-section {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .example-text {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 32px;
+            color: #000000;
+            margin-bottom: 50px;
+        }
+
+        .example-button {
+            display: inline-block;
+            width: 450px;
+            height: 100px;
+            background-color: #FF562C;
+            border-radius: 22px;
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 28px;
+            color: #ffffff;
+            text-align: center;
+            line-height: 100px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .example-button:hover {
+            background-color: #265CC9;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <section class="example-section">
+        <div class="example-text">страница создана для примера работы сайта</div>
+        <a href="index.html" class="example-button">начать заново</a>
+    </section>
+</body>
+</html>

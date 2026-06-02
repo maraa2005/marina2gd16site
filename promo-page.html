@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОАЗИС - Акции</title>
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .promo-header {
+            background: url('images/Group 12.png') center/cover no-repeat;
+            background-color: rgba(255, 255, 255, 0.2);
+            background-blend-mode: overlay;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .promo-header__title {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 96px;
+            color: #000000;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+        
+        .promo-header__subtitle {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 24px;
+            color: #333;
+        }
+        
+        .promo-container {
+            flex: 1;
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+        
+        .promo-card-big {
+            background: linear-gradient(135deg, #85BEE9, #00FFBF);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .promo-card-big:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .promo-card-big__content {
+            padding: 40px 25px;
+            text-align: center;
+        }
+        
+        .promo-card-big__title {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 28px;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+        
+        .promo-card-big__text {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .promo-card-big__date {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 14px;
+            color: #FF562C;
+        }
+        
+        .promo-banner {
+            background: linear-gradient(135deg, #265CC9, #3FBEFF);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .promo-banner__title {
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .promo-banner__text {
+            font-family: 'GothamPro-Black', sans-serif;
+            font-size: 20px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .promo-banner__button {
+            display: inline-block;
+            background-color: #FF562C;
+            color: white;
+            font-family: 'Druk Wide Cyr', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            padding: 15px 40px;
+            border-radius: 22px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .promo-banner__button:hover {
+            background-color: white;
+            color: #265CC9;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .promo-header__title {
+                font-size: 48px;
+            }
+            .promo-header__subtitle {
+                font-size: 18px;
+            }
+            .promo-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .promo-banner {
+                padding: 30px 20px;
+            }
+            .promo-banner__title {
+                font-size: 32px;
+            }
+            .promo-banner__text {
+                font-size: 16px;
+            }
+            .promo-banner__button {
+                font-size: 18px;
+                padding: 12px 30px;
+            }
+        }
+
+        /* ===== АДАПТАЦИЯ СТРАНИЦЫ АКЦИЙ ===== */
+@media (max-width: 768px) {
+    .promo-header {
+        padding: 40px 15px;
+    }
+    
+    .promo-header__title {
+        font-size: 36px;
+        letter-spacing: 0.05em;
+    }
+    
+    .promo-header__subtitle {
+        font-size: 16px;
+    }
+    
+    .promo-container {
+        padding: 40px 15px;
+    }
+    
+    .promo-grid {
+        gap: 20px;
+    }
+    
+    .promo-card-big__content {
+        padding: 25px 20px;
+    }
+    
+    .promo-card-big__title {
+        font-size: 22px;
+    }
+    
+    .promo-card-big__text {
+        font-size: 14px;
+    }
+    
+    .promo-banner {
+        padding: 30px 20px;
+        margin-top: 40px;
+    }
+    
+    .promo-banner__title {
+        font-size: 24px;
+    }
+    
+    .promo-banner__text {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .promo-banner__button {
+        font-size: 16px;
+        padding: 10px 25px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav>
+                <div class="nav-left">
+                    <a href="index.html"><img src="images/logo.png"></a>
+                    <a href="price.html"><img class="header_price" src="images/price.png"></a>
+                    <a href="promo-page.html"><img class="header_sale" src="images/sale.png"></a>
+                    <a href="#" class="func1-link"><img class="header_no func1" src="images/no func1.png"></a>
+                </div>
+                <div class="nav-right">
+                    <a href="about.html"><img class="header_info" src="images/info.png"></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="promo-header">
+        <h1 class="promo-header__title">АКЦИИ</h1>
+        <p class="promo-header__subtitle">Специальные предложения и скидки для вас</p>
+    </section>
+
+    <section class="promo-container">
+        <div class="promo-grid">
+            <a href="appointment.html" class="promo-card-big">
+                <div class="promo-card-big__content">
+                    <h3 class="promo-card-big__title">Скидка 20% на первый визит</h3>
+                    <p class="promo-card-big__text">Для новых клиентов — скидка 20% на любой вид маникюра при первом посещении.</p>
+                    <span class="promo-card-big__date">До 31 мая</span>
+                </div>
+            </a>
+            
+            <a href="appointment.html" class="promo-card-big">
+                <div class="promo-card-big__content">
+                    <h3 class="promo-card-big__title">Педикюр + маникюр = скидка 15%</h3>
+                    <p class="promo-card-big__text">Комплексный уход за руками и ногами со скидкой 15%.</p>
+                    <span class="promo-card-big__date">Постоянная акция</span>
+                </div>
+            </a>
+            
+            <a href="appointment.html" class="promo-card-big">
+                <div class="promo-card-big__content">
+                    <h3 class="promo-card-big__title">Семейный тариф</h3>
+                    <p class="promo-card-big__text">Приходите вдвоём — получайте скидку 25% на каждую процедуру.</p>
+                    <span class="promo-card-big__date">По предварительной записи</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="promo-banner">
+            <h2 class="promo-banner__title">Запишитесь уже сегодня!</h2>
+            <p class="promo-banner__text">Успейте воспользоваться акциями. Количество мест ограничено.</p>
+            <a href="appointment.html" class="promo-banner__button">ОНЛАЙН ЗАПИСЬ</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <img src="images/footer.png" alt="" class="footer__logo">
+        </div>
+    </footer>
+
+    <!-- Затемнение и модальное окно -->
+    <div id="overlay" class="overlay"></div>
+    <div id="modal" class="modal">
+        <h2 class="modal-title">вход в аккаунт</h2>
+        <div class="modal-form">
+            <label class="modal-label">имя</label>
+            <input type="text" id="firstName" class="modal-input" placeholder="Введите ваше имя">
+            <label class="modal-label">фамилия</label>
+            <input type="text" id="lastName" class="modal-input" placeholder="Введите вашу фамилию">
+            <label class="modal-label">номер телефона</label>
+            <input type="tel" id="phone" class="modal-input" placeholder="+7 (___) ___-__-__">
+            <label class="modal-label">пароль</label>
+            <input type="password" id="password" class="modal-input" placeholder="Введите пароль">
+            <button id="loginBtn" class="modal-button">войти</button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">(имя), вы вошли в аккаунт!</div>
+
+    <script>
+        const noFuncLink = document.querySelector('.func1-link');
+        const overlay = document.getElementById('overlay');
+        const modal = document.getElementById('modal');
+        const notification = document.getElementById('notification');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        let isLoggedIn = false;
+        
+        function openModal() {
+            if (isLoggedIn) {
+                const firstName = localStorage.getItem('userName') || 'Пользователь';
+                notification.textContent = `${firstName}, вы уже вошли в аккаунт!`;
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+                return;
+            }
+            overlay.style.display = 'block';
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            overlay.style.display = 'none';
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        function showWelcomeNotification(name) {
+            notification.textContent = `${name}, вы вошли в аккаунт!`;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        function loginAndClose() {
+            const firstName = document.getElementById('firstName').value.trim();
+            if (firstName === '') {
+                alert('Пожалуйста, заполните поле "имя"');
+                return;
+            }
+            localStorage.setItem('userName', firstName);
+            isLoggedIn = true;
+            closeModal();
+            showWelcomeNotification(firstName);
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        if (noFuncLink) {
+            noFuncLink.addEventListener('click', function(event) {
+                event.preventDefault();
+                openModal();
+            });
+        }
+        if (loginBtn) {
+            loginBtn.addEventListener('click', loginAndClose);
+        }
+        if (overlay) {
+            overlay.addEventListener('click', closeModal);
+        }
+        
+        if (localStorage.getItem('userName')) {
+            isLoggedIn = true;
+        }
+    </script>
+</body>
+</html>
